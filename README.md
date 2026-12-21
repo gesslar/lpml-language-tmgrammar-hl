@@ -73,6 +73,30 @@ In your extension's `package.json`:
 }
 ```
 
+### mdv
+
+[mdv](https://m-d-v.app) is a Markdown viewer that colors fenced code blocks.
+To add LPML:
+
+1. Download [`lpml.tmLanguage.json`](https://github.com/gesslar/lpml-language-tmgrammar-hl/releases/latest/download/lpml.tmLanguage.json)
+   from the latest release.
+2. In mdv, choose **File → Preferences**, then **Languages**.
+3. Choose **Import** and pick the file.
+
+Open documents show the new colors right away. Code blocks labeled `lpml` are
+then in color:
+
+````markdown
+```lpml
+{
+  name: "sword", // comments are fine
+}
+```
+````
+
+More in mdv's guide to
+[adding a language](https://github.com/gesslar/mdv/blob/main/docs/GRAMMARS.md).
+
 ### Direct import
 
 ```js

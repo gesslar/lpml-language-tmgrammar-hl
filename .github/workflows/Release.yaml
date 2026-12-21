@@ -14,3 +14,20 @@ jobs:
       quality_check: ""
     permissions:
       contents: write
+
+  AttachGrammar:
+    needs: Release
+    if: ${{ needs.Release.outputs.github_release == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Attach grammar to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$(jq -r .version package.json)"
+          gh release upload "$TAG" lpml.tmLanguage.json
